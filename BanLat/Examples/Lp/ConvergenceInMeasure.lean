@@ -8,9 +8,10 @@ import Mathlib.MeasureTheory.Function.UniformIntegrable
 /-!
 # Convergence in measure and lattice truncations in real `L¹`
 
-The theorem `MeasureTheory.Lp.tendsto_abs_inf_of_tendstoInMeasure` shows that,
-for a finite measure, convergence to zero in measure implies norm convergence
-to zero of moduli truncated by any positive element of `L¹`.
+Let `μ` be a finite measure and let `u` be a nonnegative element of real
+`L¹(μ)`. The theorem `MeasureTheory.Lp.tendsto_abs_inf_of_tendstoInMeasure`
+shows that if a family `(fᵢ)` in `L¹(μ)` converges to zero in measure, then
+the family `(|fᵢ| ⊓ u)` converges to zero in the `L¹` norm.
 -/
 
 open MeasureTheory Filter

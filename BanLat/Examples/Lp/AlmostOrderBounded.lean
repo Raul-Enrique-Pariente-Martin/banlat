@@ -17,8 +17,11 @@ In this file, equi-integrability means uniformly absolutely continuous integrals
 expressed by Mathlib's `UnifIntegrable` predicate at exponent one. Mathlib's
 `UniformIntegrable` additionally requires a uniform bound on the `L¹` norms.
 
-* `MeasureTheory.Lp.tendstoUniformly_setIntegral_norm_of_almostOrderBounded`
-  gives uniform convergence over disjoint measurable sets for arbitrary measures.
+Let `μ` be any measure and let `F` be an almost order bounded subset of real
+`L¹(μ)`. The theorem
+`MeasureTheory.Lp.tendstoUniformly_setIntegral_norm_of_almostOrderBounded`
+shows that for every pairwise disjoint sequence `(Aₙ)` of measurable sets,
+`∫ x in Aₙ, |f(x)| ∂μ` tends to zero as `n → ∞`, uniformly for `f ∈ F`.
 -/
 
 open MeasureTheory Set
@@ -128,8 +131,9 @@ theorem almostOrderBounded_iff_unifIntegrable [IsFiniteMeasure μ]
     AlmostOrderBounded F ↔ UnifIntegrable (fun f : F ↦ (f.1 : α → ℝ)) 1 μ :=
   ⟨unifIntegrable_of_almostOrderBounded, almostOrderBounded_of_unifIntegrable hbounded⟩
 
-/-- The modulus integrals of an almost order bounded real `L¹` family tend uniformly
-to zero over every pairwise disjoint sequence of measurable sets. -/
+/-- Let `μ` be a measure and let `F` be an almost order bounded subset of real
+`L¹(μ)`. For every pairwise disjoint sequence `(Aₙ)` of measurable sets,
+`∫ x in Aₙ, |f(x)| ∂μ` tends to zero as `n → ∞`, uniformly for `f ∈ F`. -/
 theorem tendstoUniformly_setIntegral_norm_of_almostOrderBounded
     {F : Set (Lp ℝ 1 μ)} (hF : AlmostOrderBounded F) {s : ℕ → Set α}
     (hs : ∀ n, MeasurableSet (s n)) (hd : Pairwise (fun i j ↦ Disjoint (s i) (s j))) :
