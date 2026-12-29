@@ -159,6 +159,7 @@ import BanLat.PConvexity.Basic
 import BanLat.PConvexity.Monotonicity
 import BanLat.PConvexity.Quotient
 import BanLat.Pi
+import BanLat.PositiveSchur
 import BanLat.Preliminaries.ContinuousLinearMap
 import BanLat.Preliminaries.DensityCharacter
 import BanLat.Preliminaries.EberleinSmulian
