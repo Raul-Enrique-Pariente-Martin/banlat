@@ -18,9 +18,7 @@ expressed by Mathlib's `UnifIntegrable` predicate at exponent one. Mathlib's
 `UniformIntegrable` additionally requires a uniform bound on the `L¹` norms.
 
 Let `μ` be any measure and let `F` be an almost order bounded subset of real
-`L¹(μ)`. The theorem
-`MeasureTheory.Lp.tendstoUniformly_setIntegral_norm_of_almostOrderBounded`
-shows that for every pairwise disjoint sequence `(Aₙ)` of measurable sets,
+`L¹(μ)`. For every pairwise disjoint sequence `(Aₙ)` of measurable sets,
 `∫ x in Aₙ, |f(x)| ∂μ` tends to zero as `n → ∞`, uniformly for `f ∈ F`.
 -/
 
@@ -28,6 +26,13 @@ open MeasureTheory Set
 open scoped ENNReal NNReal
 
 namespace MeasureTheory.Lp
+
+/-- A set of `Lp` functions is equi-integrable if its representatives satisfy
+`UnifIntegrable` at exponent `p`. This imposes no norm-boundedness requirement. -/
+def EquiIntegrable {α E : Type*} [MeasurableSpace α]
+    [NormedAddCommGroup E] {p : ℝ≥0∞} {μ : Measure α}
+    (F : Set (Lp E p μ)) : Prop :=
+  UnifIntegrable (fun f : F ↦ ⇑f.1) p μ
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
@@ -56,7 +61,7 @@ private lemma eLpNorm_restrict_le_tail (f u : Lp ℝ 1 μ) (s : Set α) :
 /-- Every almost order bounded subset of real `L¹(μ)` is equi-integrable. -/
 theorem unifIntegrable_of_almostOrderBounded {F : Set (Lp ℝ 1 μ)}
     (hF : AlmostOrderBounded F) :
-    UnifIntegrable (fun f : F ↦ (f.1 : α → ℝ)) 1 μ := by
+    EquiIntegrable F := by
   refine unifIntegrable_iff'.mpr fun ε hε ↦ ?_
   have hhalf : 0 < ε / 2 := ENNReal.half_pos hε.ne'
   obtain ⟨r, hr, hrε⟩ := ENNReal.lt_iff_exists_nnreal_btwn.mp hhalf
@@ -128,7 +133,7 @@ private lemma almostOrderBounded_of_unifIntegrable [IsFiniteMeasure μ]
 order bounded if and only if it is equi-integrable. -/
 theorem almostOrderBounded_iff_unifIntegrable [IsFiniteMeasure μ]
     {F : Set (Lp ℝ 1 μ)} (hbounded : Bornology.IsBounded F) :
-    AlmostOrderBounded F ↔ UnifIntegrable (fun f : F ↦ (f.1 : α → ℝ)) 1 μ :=
+    AlmostOrderBounded F ↔ EquiIntegrable F :=
   ⟨unifIntegrable_of_almostOrderBounded, almostOrderBounded_of_unifIntegrable hbounded⟩
 
 /-- Let `μ` be a measure and let `F` be an almost order bounded subset of real

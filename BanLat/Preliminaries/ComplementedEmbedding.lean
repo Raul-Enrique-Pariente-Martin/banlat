@@ -9,18 +9,18 @@ import Mathlib.Analysis.Normed.Ring.Units
 /-!
 # Complemented embeddings from approximate left inverses
 
-Let `E` be a real Banach space, let `X` be a real normed space, and let
-`S : E → X` and `T : X → E` be continuous linear maps. Write `I_E` for the
-identity on `E`. If `‖T ∘ S - I_E‖ < 1`, then `S` has a
-continuous linear left inverse and its range is closed and complemented in `X`.
+Let `E` be a real Banach space, let `F` be a real normed space, and let
+`U : E → F` and `T : F → E` be continuous linear maps. Write `I_E` for the
+identity on `E`. If `‖T ∘ U - I_E‖ < 1`, then `U` has a
+continuous linear left inverse and its range is closed and complemented in `F`.
 
-Now let `X` be a real Banach space, let `(fₙ)` be a norm-bounded sequence
-in `X`, and let `eₙ` be the `n`-th canonical unit vector of real `ℓ¹`.
-Suppose there exist a continuous linear map `T : X → ℓ¹` and a real number
-`0 ≤ δ < 1` such that `‖T fₙ - eₙ‖ ≤ δ` for every `n`. Then `(fₙ)` is
-equivalent to the canonical basis of `ℓ¹` and its closed linear span is
-complemented in `X`. This is
-`ContinuousLinearMap.exists_equiv_span_closure_of_norm_basis_error_le`.
+The complemented `ℓ¹` embedding is a direct application. Let `(xₙ)` be a
+norm-bounded sequence in a real Banach space `E`, and let `eₙ` be the `n`-th
+canonical unit vector of real `ℓ¹`. Suppose there exist a continuous linear map
+`T : E → ℓ¹` and a real number `0 ≤ δ < 1` such that `‖T xₙ - eₙ‖ ≤ δ` for
+every `n`. Take `U : ℓ¹ → E` with `U eₙ = xₙ` and use the basis estimates to
+obtain `‖T ∘ U - I‖ ≤ δ`. Then `(xₙ)` is equivalent to the canonical basis of
+`ℓ¹` and its closed linear span is complemented in `E`.
 -/
 
 open scoped ENNReal lp
@@ -54,9 +54,9 @@ theorem hasLeftInverse_and_closedComplemented_range_of_norm_comp_sub_id_lt
   exact ⟨hleft, hleft.closedComplemented_range⟩
 
 omit [CompleteSpace E] in
-/-- Let `T : ℓ¹(ℕ, 𝕜) → X` be a continuous linear map into a normed space,
+/-- Let `U : ℓ¹(ℕ, 𝕜) → E` be a continuous linear map into a normed space,
 and let `eₙ` be the `n`-th canonical unit vector. If `C ≥ 0` and
-`‖T eₙ‖ ≤ C` for every `n`, then the operator norm of `T` is at most `C`. -/
+`‖U eₙ‖ ≤ C` for every `n`, then the operator norm of `U` is at most `C`. -/
 theorem opNorm_le_of_norm_single_le (U : ℓ¹(ℕ, 𝕜) →L[𝕜] E) {C : ℝ} (hC : 0 ≤ C)
     (hbound : ∀ n : ℕ, ‖U (lp.single 1 n (1 : 𝕜))‖ ≤ C) : ‖U‖ ≤ C := by
   refine U.opNorm_le_bound hC fun a ↦ ?_
@@ -90,16 +90,17 @@ theorem hasLeftInverse_and_closedComplemented_range_of_norm_basis_error_le
   exact herror n
 
 /-- Let `(xₙ)` be a sequence in a Banach space `E` with `‖xₙ‖ ≤ C` for every
-`n`. There is a continuous linear map `S : ℓ¹(ℕ, 𝕜) → E` given by
-`S a = ∑' n, a n • xₙ`. In particular, `S` sends the `n`-th canonical unit
-vector to `xₙ`. -/
+`n`. There is a continuous linear map `U : ℓ¹(ℕ, 𝕜) → E` given by
+`U a = ∑' n, aₙ • xₙ`. In particular, `U` sends the `n`-th canonical unit
+vector `eₙ` to `xₙ`. -/
 private noncomputable def synthesisOfNormBound (x : ℕ → E) (C : ℝ)
     (hbound : ∀ n, ‖x n‖ ≤ C) : ℓ¹(ℕ, 𝕜) →L[𝕜] E :=
   (lp.tsumCLM 𝕜 ℕ E).comp (lp.mapCLM 1 (fun n ↦ toSpanSingleton 𝕜 (x n))
     ((norm_nonneg (x 0)).trans (hbound 0)) (fun n ↦ by simpa using hbound n))
 
-/-- Every norm-bounded sequence in a Banach space is the image of the
-canonical unit vectors under a continuous linear map from `ℓ¹`. -/
+/-- For every norm-bounded sequence `(xₙ)` in a Banach space `E`, there is a
+continuous linear map `U : ℓ¹(ℕ, 𝕜) → E` that sends each canonical unit vector
+`eₙ` to `xₙ`. -/
 theorem exists_apply_single_eq_of_isBounded (x : ℕ → E)
     (hbounded : Bornology.IsBounded (Set.range x)) :
     ∃ U : ℓ¹(ℕ, 𝕜) →L[𝕜] E, ∀ n : ℕ, U (lp.single 1 n (1 : 𝕜)) = x n := by

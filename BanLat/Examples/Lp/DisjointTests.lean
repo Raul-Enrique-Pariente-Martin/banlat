@@ -3,7 +3,6 @@ Authors: Raúl Enrique Pariente-Martín
 -/
 
 import BanLat.Examples.Lp.AlmostOrderBounded
-import BanLat.Examples.Lp.Disjoint
 import BanLat.Examples.Lp.DunfordPettis
 import BanLat.Examples.Lp.SubsequenceSplitting
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm

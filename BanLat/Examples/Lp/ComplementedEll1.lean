@@ -10,10 +10,9 @@ import Mathlib.Analysis.SpecificLimits.Normed
 # Complemented copies of `ℓ¹` in real `L¹`
 
 Let `μ` be a finite measure and let `F` be a norm-bounded subset of real
-`L¹(μ)` that is not equi-integrable. The theorem
-`MeasureTheory.Lp.exists_complemented_l1_sequence_of_not_unifIntegrable`
-shows that `F` contains a sequence equivalent to the canonical basis
-of real `ℓ¹` whose norm-closed linear span is complemented in `L¹(μ)`.
+`L¹(μ)` that is not equi-integrable. Then `F` contains a sequence equivalent
+to the canonical basis of real `ℓ¹` whose norm-closed linear span is
+complemented in `L¹(μ)`.
 -/
 
 open MeasureTheory

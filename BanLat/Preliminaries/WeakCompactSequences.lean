@@ -14,8 +14,7 @@ on `Y` agrees with the topology it inherits from the weak topology on `X`.
 If `Y` is norm-closed in `X`, its inclusion is a closed embedding for the
 weak topologies.
 
-The theorem `WeakSpace.not_exists_l1_sequence_of_isCompact_closure` shows
-that a relatively weakly compact subset of a real normed space contains no
+A relatively weakly compact subset of a real normed space contains no
 sequence equivalent to the canonical basis of real `ℓ¹`.
 -/
 

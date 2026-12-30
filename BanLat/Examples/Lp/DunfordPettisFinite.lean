@@ -9,8 +9,7 @@ import BanLat.Preliminaries.WeakCompactSequences
 # Finite-measure Dunford–Pettis equivalences
 
 Let `μ` be a finite measure and let `F` be a norm-bounded subset of real
-`L¹(μ)`. The theorem `MeasureTheory.Lp.dunford_pettis_finite` gives seven
-equivalent conditions on `F`.
+`L¹(μ)`. The following seven conditions on `F` are equivalent.
 
 * `F` is relatively weakly compact.
 * `F` is equi-integrable.

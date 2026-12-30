@@ -9,8 +9,7 @@ import BanLat.Operators.Hom
 # Almost order boundedness under lattice isometries
 
 Let `e : X ≃ Y` be a lattice isometry between Banach lattices and let `F`
-be a subset of `X`. The theorem `BanachLatEquiv.almostOrderBounded_image_iff`
-shows that `F` is almost order bounded in `X` if and only if its image
+be a subset of `X`. Then `F` is almost order bounded in `X` if and only if its image
 `e '' F` is almost order bounded in `Y`.
 -/
 

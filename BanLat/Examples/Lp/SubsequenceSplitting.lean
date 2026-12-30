@@ -12,8 +12,7 @@ import Mathlib.Topology.Sequences
 # Subsequence splitting in real `L¹`
 
 Let `μ` be a finite measure and let `(fₙ)` be a norm-bounded sequence in real
-`L¹(μ)`. The Subsequence Splitting Lemma
-(`MeasureTheory.Lp.exists_subsequence_splitting`) gives a subsequence
+`L¹(μ)`. The Subsequence Splitting Lemma gives a subsequence
 `(f_{nₖ})` and sequences `(gₖ)` and `(hₖ)` in `L¹(μ)` such that
 `f_{nₖ} = gₖ + hₖ` for every `k`. The sequence `(gₖ)` is pairwise disjoint,
 the range of `(hₖ)` is almost order bounded, and `gₖ` and `hₖ` are disjoint

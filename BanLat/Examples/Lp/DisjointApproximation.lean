@@ -3,8 +3,7 @@ Authors: Raúl Enrique Pariente-Martín
 -/
 
 import BanLat.Disjointification
-import BanLat.Examples.Lp.ConvergenceInMeasure
-import BanLat.Examples.Lp.Disjoint
+import BanLat.Examples.Lp.Convergence
 import BanLat.RieszDec
 import BanLat.Tactic.LLexpr
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -13,11 +12,13 @@ import Mathlib.Analysis.SpecificLimits.Basic
 # Disjoint approximations in real `L¹`
 
 Let `μ` be a finite measure and let `(fₙ)` be a norm-bounded sequence in real
-`L¹(μ)` that converges to zero in measure. The theorem
-`MeasureTheory.Lp.exists_disjoint_subseq_of_tendstoInMeasure` gives a
-subsequence `(f_{nₖ})` and sequences `(gₖ)` and `(rₖ)` in `L¹(μ)` such that
-`f_{nₖ} = gₖ + rₖ` for every `k`. The sequence `(gₖ)` is pairwise disjoint,
-`‖rₖ‖₁ → 0`, and `gₖ` and `rₖ` are disjoint for every `k`.
+`L¹(μ)` that converges to zero in measure. Then there exist a subsequence
+`(f_{nₖ})` and sequences `(gₖ)` and `(rₖ)` in `L¹(μ)` such that
+
+* `f_{nₖ} = gₖ + rₖ` for every `k`.
+* `(gₖ)` is pairwise lattice-disjoint.
+* `‖rₖ‖₁ → 0`.
+* `gₖ` and `rₖ` are lattice-disjoint for every `k`.
 -/
 
 open MeasureTheory Filter Finset
@@ -27,9 +28,10 @@ namespace MeasureTheory.Lp
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α}
 
-/-- For a positive sequence `f` in real `L¹(μ)` converging to zero in measure,
-where `μ` is finite, every positive `v ∈ L¹(μ)` and natural numbers `n, start`
-admit an index after `start` whose overlap with `4^n • v` has norm below `2⁻ⁿ`. -/
+/-- Let `μ` be a finite measure and let `(fₖ)` be a positive sequence in real
+`L¹(μ)` converging to zero in measure. For every positive `v ∈ L¹(μ)`, natural
+number `n` and starting index `k₀`, there exists `k > k₀` such that
+`‖fₖ ⊓ (4^n • v)‖₁ < 2⁻ⁿ`. -/
 private lemma exists_next_small_overlap [IsFiniteMeasure μ] {f : ℕ → Lp ℝ 1 μ}
     (hpos : ∀ n, 0 ≤ f n) (hlim : TendstoInMeasure μ (fun n ↦ ⇑(f n)) atTop 0)
     (n start : ℕ) {v : Lp ℝ 1 μ} (hv : 0 ≤ v) :
@@ -68,8 +70,8 @@ private lemma exists_subseq_small_overlap [IsFiniteMeasure μ] {f : ℕ → Lp �
   · rw [← hsum n]
     exact hsmall n (state n).1 (state n).2
 
-/-- A norm-bounded positive sequence `f` in real `L¹(μ)` admits a positive
-element `e ∈ L¹(μ)` such that `f n ≤ 2^n • e` for every natural number `n`. -/
+/-- A norm-bounded positive sequence `(fₙ)` in real `L¹(μ)` admits a positive
+element `e ∈ L¹(μ)` such that `fₙ ≤ 2^n • e` for every natural number `n`. -/
 private lemma exists_dyadic_order_bound {f : ℕ → Lp ℝ 1 μ}
     (hpos : ∀ n, 0 ≤ f n) (hbounded : Bornology.IsBounded (Set.range f)) :
     ∃ e : Lp ℝ 1 μ, 0 ≤ e ∧ ∀ n, f n ≤ (2 : ℝ) ^ n • e := by
@@ -103,10 +105,11 @@ private lemma norm_sub_posPart_sub_le {x a b : Lp ℝ 1 μ}
       exact hle)
     _ ≤ ‖b‖ + ‖x ⊓ a‖ := norm_add_le _ _
 
-/-- Suppose a positive sequence `f` in real `L¹(μ)` satisfies `f n ≤ 2^n • e`
-for `e ≥ 0`, and its overlap with `4^n` times the preceding sum has norm below
-`2⁻ⁿ`. It admits disjoint positive approximants below `f n`, with errors bounded
-by `2⁻ⁿ * (‖e‖ + 1)`. -/
+/-- Let `(fₙ)` be a sequence of nonnegative elements of real `L¹(μ)`.
+Suppose there is a nonnegative `e ∈ L¹(μ)` such that, for every `n`,
+`fₙ ≤ 2^n • e` and `‖fₙ ⊓ (4^n • ∑_{k < n} fₖ)‖₁ < 2⁻ⁿ`.
+Then there exists a pairwise lattice-disjoint sequence `(uₙ)` in `L¹(μ)`
+such that `0 ≤ uₙ ≤ fₙ` and `‖fₙ - uₙ‖₁ ≤ 2⁻ⁿ * (‖e‖₁ + 1)` for every `n`. -/
 private lemma exists_disjoint_dyadic_approximation {f : ℕ → Lp ℝ 1 μ} {e : Lp ℝ 1 μ}
     (hpos : ∀ n, 0 ≤ f n) (he : 0 ≤ e) (hbound : ∀ n, f n ≤ (2 : ℝ) ^ n • e)
     (hoverlap : ∀ n, ‖f n ⊓ ((4 : ℝ) ^ n • ∑ i ∈ range n, f i)‖ < ((2 : ℝ) ^ n)⁻¹) :
@@ -174,9 +177,9 @@ private lemma support_restriction_properties {f u d : Lp ℝ 1 μ}
     rw [hsub, Pi.sub_apply, hda]
     by_cases ha : u a = 0 <;> simp [Set.indicator, ha]
 
-/-- If positive, pairwise disjoint `u n ∈ L¹(μ)` satisfy `u n ≤ f n`, then
-there are pairwise disjoint `d n` with `u n ≤ d n ≤ f n`, each disjoint from
-its remainder `f n - d n`. -/
+/-- If a positive, pairwise disjoint sequence `(uₙ)` in `L¹(μ)` satisfies
+`uₙ ≤ fₙ` for every `n`, then there is a pairwise disjoint sequence `(dₙ)` with
+`uₙ ≤ dₙ ≤ fₙ`, each `dₙ` disjoint from its remainder `fₙ - dₙ`. -/
 private lemma exists_disjoint_fragments {f u : ℕ → Lp ℝ 1 μ}
     (hpos : ∀ n, 0 ≤ u n) (huf : ∀ n, u n ≤ f n)
     (hdisj : Pairwise fun i j ↦ IsVLDisjoint (u i) (u j)) :
@@ -226,8 +229,9 @@ private lemma exists_positive_disjoint_fragments [IsFiniteMeasure μ]
     abs_of_nonneg (sub_nonneg.mpr (hu n).2)]
   exact sub_le_sub_left (hg n).1 _
 
-/-- Suppose positive disjoint `u n ≤ |f n|` in real `L¹(μ)` are disjoint from
-their remainders, and those remainders converge to zero in norm. Then `f n`
+/-- Suppose a positive disjoint sequence `(uₙ)` in real `L¹(μ)` satisfies
+`uₙ ≤ |fₙ|` for every `n`. Suppose each `uₙ` is disjoint from its remainder
+`|fₙ| - uₙ` and these remainders converge to zero in norm. Then `(fₙ)`
 decomposes into a disjoint sequence and a norm-null sequence, with the two
 parts disjoint at each index. -/
 private lemma exists_signed_disjoint_decomposition {f u : ℕ → Lp ℝ 1 μ}
@@ -256,9 +260,9 @@ private lemma exists_signed_disjoint_decomposition {f u : ℕ → Lp ℝ 1 μ}
 /-- **Kadec–Pełczyński theorem for real `L¹`.**
 Let `μ` be a finite measure and let `(fₙ)` be a norm-bounded sequence in real
 `L¹(μ)` that converges to zero in measure. Then there exist a subsequence
-`(f_{nₖ})` and sequences `(gₖ)` and `(hₖ)` in `L¹(μ)` such that
-`f_{nₖ} = gₖ + hₖ` for every `k`. The sequence `(gₖ)` is pairwise disjoint,
-`‖hₖ‖₁ → 0`, and `gₖ` and `hₖ` are disjoint for every `k`. -/
+`(f_{nₖ})` and sequences `(gₖ)` and `(rₖ)` in `L¹(μ)` such that
+`f_{nₖ} = gₖ + rₖ` for every `k`. The sequence `(gₖ)` is pairwise disjoint,
+`‖rₖ‖₁ → 0`, and `gₖ` and `rₖ` are disjoint for every `k`. -/
 theorem exists_disjoint_subseq_of_tendstoInMeasure [IsFiniteMeasure μ]
     {f : ℕ → Lp ℝ 1 μ} (hbounded : Bornology.IsBounded (Set.range f))
     (hlim : TendstoInMeasure μ (fun n ↦ ⇑(f n)) atTop 0) :

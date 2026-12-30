@@ -81,11 +81,9 @@ import BanLat.Examples.Lp.Classification.Atomic
 import BanLat.Examples.Lp.Classification.Homogeneous
 import BanLat.Examples.Lp.ComplementedEll1
 import BanLat.Examples.Lp.Convergence
-import BanLat.Examples.Lp.ConvergenceInMeasure
 import BanLat.Examples.Lp.CountableChainCondition
 import BanLat.Examples.Lp.Counting
 import BanLat.Examples.Lp.DensityCharacter
-import BanLat.Examples.Lp.Disjoint
 import BanLat.Examples.Lp.DisjointApproximation
 import BanLat.Examples.Lp.DisjointTests
 import BanLat.Examples.Lp.DunfordPettis

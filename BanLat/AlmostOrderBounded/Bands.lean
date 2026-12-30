@@ -9,8 +9,7 @@ import BanLat.Substructures.Band.BandProjection.Basic
 # Almost order boundedness in projection bands
 
 Let `B` be a projection band in a Banach lattice `X` and let `F` be a subset
-of `B`. The theorem `ProjectionBand.almostOrderBounded_coe_image_iff`
-shows that `F` is almost order bounded in `B` if and only if its image
+of `B`. Then `F` is almost order bounded in `B` if and only if its image
 under the inclusion `B → X` is almost order bounded in `X`.
 -/
 

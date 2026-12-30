@@ -13,8 +13,7 @@ import BanLat.Substructures.Band.BandProjection.Lattice
 # Dunford–Pettis equivalences for arbitrary measures
 
 Let `μ` be a measure and let `F` be a norm-bounded subset of real `L¹(μ)`.
-The theorem `MeasureTheory.Lp.dunford_pettis_general` gives six equivalent
-conditions on `F`.
+The following six conditions on `F` are equivalent.
 
 * `F` is relatively weakly compact.
 * `F` is almost order bounded.

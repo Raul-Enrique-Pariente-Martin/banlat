@@ -9,8 +9,7 @@ import Mathlib.Analysis.Normed.Module.Convex
 # Almost order boundedness of weak closures
 
 Let `F` be an almost order bounded subset of a normed vector lattice.
-The theorem `AlmostOrderBounded.weakClosure` shows that the closure of `F`
-in the weak topology is also almost order bounded.
+The closure of `F` in the weak topology is also almost order bounded.
 -/
 
 open Set
